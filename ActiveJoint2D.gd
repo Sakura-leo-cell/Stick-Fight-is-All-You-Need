@@ -14,16 +14,16 @@ class_name ActiveJoint2D
 # ============================================================
 
 ## 比例增益 —— 越高越"有力"，越低越"软绵绵"
-@export var kp: float = 600.0
+@export var kp: float = 200.0
 
 ## 积分增益 —— 消除稳态误差。0 表示不使用积分项（推荐初始为 0）
 @export var ki: float = 0.0
 
 ## 微分增益 —— 阻尼系数，防止震荡和过冲
-@export var kd: float = 35.0
+@export var kd: float = 15.0
 
 ## 最大扭矩绝对值。防止数值爆炸导致模型飞出去
-@export var max_torque: float = 4000.0
+@export var max_torque: float = 1500.0
 
 ## 积分饱和上限（自动从 max_torque / ki 推导，仅在 ki != 0 时有效）
 @export var integral_limit: float = 100.0
@@ -58,6 +58,15 @@ func snap_to_target() -> void:
 	rotation = target_angle
 	angular_velocity = 0.0
 	reset()
+
+
+# ============================================================
+# 初始化
+# ============================================================
+
+func _ready() -> void:
+	# 初始化目标角度为当前角度，避免 PID 在首帧产生力矩爆炸
+	target_angle = rotation
 
 
 # ============================================================

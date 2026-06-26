@@ -1,3 +1,6 @@
+## DEPRECATED — Replaced by TorsoController.gd (CharacterBody2D hybrid architecture).
+## This file is kept for reference. It is not loaded by any scene or script.
+## Remove after confirming TorsoController works correctly.
 extends RigidBody2D
 class_name RagdollLocomotion
 ## 躯干移动控制器 —— 挂载在骨盆/躯干刚体上。[br]
@@ -122,13 +125,20 @@ func _physics_process(delta: float) -> void:
 # 内部方法
 # ============================================================
 
-## 检测是否着地：有接触 + 接触点在本体下方
+## 检测是否着地：向下射线检测（Godot 4.7 RigidBody2D 无 get_contact_local_* 方法）
 func _check_grounded() -> bool:
-	for i in get_contact_count():
-		var lp: Vector2 = get_contact_local_position(i)
-		if lp.y > 5.0:
-			return true
-	return get_contact_count() > 0
+	# 若当前有任何物理接触则视为着地（简化方案）
+	if get_contact_count() > 0:
+		return true
+	# 备用：向下短射线检测
+	var space_state := get_world_2d().direct_space_state
+	var query := PhysicsRayQueryParameters2D.create(
+		global_position,
+		global_position + Vector2(0, 22.0)
+	)
+	query.exclude = [self]
+	var result := space_state.intersect_ray(query)
+	return not result.is_empty()
 
 
 ## 限制水平速度不超过 [member max_speed]

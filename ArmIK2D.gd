@@ -23,8 +23,8 @@ class_name ArmIK2D
 ## 肩膀节点的世界位置标记（Marker2D 或 PinJoint2D 均可，取其 global_position）
 @export var shoulder_node: Node2D
 
-## 躯干刚体引用（用于计算上臂的相对旋转角）
-@export var torso: RigidBody2D
+## 躯干节点引用（CharacterBody2D 或 RigidBody2D 均可，用于计算上臂相对旋转角）
+@export var torso: Node2D
 
 # ============================================================
 # 骨骼参数
