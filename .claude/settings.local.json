@@ -5,7 +5,16 @@
       "Bash(git checkout *)",
       "Bash(git add *)",
       "Bash(git commit *)",
-      "Bash(git config *)"
+      "Bash(git config *)",
+      "Bash(where godot *)",
+      "Bash(ls \"C:/Program Files/Godot\"*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Users/29508/Desktop/**)",
+      "Read(//c/Users/29508/Downloads/**)",
+      "Bash(\"/c/Godot/Godot_v4.7-stable_win64_console.exe\" --headless --check-only --path .)",
+      "Bash(/c/Godot/Godot_v4.7-stable_win64.exe *)",
+      "Bash(cmd.exe *)",
+      "Bash(powershell.exe *)"
     ]
   }
 }
