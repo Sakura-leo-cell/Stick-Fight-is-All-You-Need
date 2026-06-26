@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 class_name ArmIK2D
 ## 2 骨骼逆向运动学控制器 —— 让火柴人的手平滑追踪鼠标。[br]
 ## 使用余弦定理计算上臂和前臂的目标角度，并写入两个 [ActiveJoint2D]。[br][br]
