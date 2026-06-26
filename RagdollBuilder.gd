@@ -199,60 +199,58 @@ func _pin(p_name: String, a: RigidBody2D, b: RigidBody2D, world_pos: Vector2) ->
 # ============================================================
 
 func _attach_scripts() -> void:
-	# ---- Torso: locomotion ----
-	var loc := _load_script("res://RagdollLocomotion.gd")
-	torso_b.set_script(loc)
-	torso_b.set("input_left",  input_left)
-	torso_b.set("input_right", input_right)
-	torso_b.set("input_jump",  input_jump)
-	torso_b.set("left_hip",    upper_leg_l.get_path())
-	torso_b.set("left_knee",   lower_leg_l.get_path())
-	torso_b.set("right_hip",   upper_leg_r.get_path())
-	torso_b.set("right_knee",  lower_leg_r.get_path())
-
 	# ---- 四肢: ActiveJoint2D ----
 	var aj := _load_script("res://ActiveJoint2D.gd")
 	for limb in [upper_arm_r, forearm_r, upper_arm_l, forearm_l,
 			upper_leg_r, lower_leg_r, upper_leg_l, lower_leg_l]:
 		limb.set_script(aj)
 
+	# ---- Torso: locomotion（在四肢脚本设置后，因为需要引用四肢）----
+	torso_b.set_script(_load_script("res://RagdollLocomotion.gd"))
+	var loc := torso_b as RagdollLocomotion
+	loc.input_left  = input_left
+	loc.input_right = input_right
+	loc.input_jump  = input_jump
+	loc.left_hip    = upper_leg_l as ActiveJoint2D
+	loc.left_knee   = lower_leg_l as ActiveJoint2D
+	loc.right_hip   = upper_leg_r as ActiveJoint2D
+	loc.right_knee  = lower_leg_r as ActiveJoint2D
+
 	# ---- 右臂: ArmIK2D 瞄准 ----
 	var ik_r := ArmIK2D.new()
 	ik_r.name = "ArmIK_R"
 	add_child(ik_r)
-	ik_r.upper_arm = upper_arm_r
-	ik_r.forearm   = forearm_r
+	ik_r.upper_arm = upper_arm_r as ActiveJoint2D
+	ik_r.forearm   = forearm_r   as ActiveJoint2D
 	ik_r.torso     = torso_b
-	# 临时用 torso 位置推算肩膀标记
+
 	var shoulder_r_marker := Marker2D.new()
 	shoulder_r_marker.name = "ShoulderMarker_R"
 	add_child(shoulder_r_marker)
 	ik_r.shoulder_node = shoulder_r_marker
-	# 每帧更新 marker 位置
 	_shoulder_r_marker = shoulder_r_marker
 
 	ik_r.upper_length   = UPPER_ARM
 	ik_r.forearm_length = FOREARM
 	ik_r.bend_sign      = 1
-	if not use_mouse_ik:
-		# 由外部 locomotion 逻辑替代（arm IK 仍然追鼠标，但目标可改）
-		pass
 
-	# ---- 左臂: 镜像 IK 或自然下垂 ----
+	# ---- 左臂: 镜像 IK ----
 	var ik_l := ArmIK2D.new()
 	ik_l.name = "ArmIK_L"
 	add_child(ik_l)
-	ik_l.upper_arm = upper_arm_l
-	ik_l.forearm   = forearm_l
+	ik_l.upper_arm = upper_arm_l as ActiveJoint2D
+	ik_l.forearm   = forearm_l   as ActiveJoint2D
 	ik_l.torso     = torso_b
+
 	var shoulder_l_marker := Marker2D.new()
 	shoulder_l_marker.name = "ShoulderMarker_L"
 	add_child(shoulder_l_marker)
 	ik_l.shoulder_node = shoulder_l_marker
 	_shoulder_l_marker = shoulder_l_marker
+
 	ik_l.upper_length   = UPPER_ARM
 	ik_l.forearm_length = FOREARM
-	ik_l.bend_sign      = -1  # 左臂肘部向上弯（镜像）
+	ik_l.bend_sign      = -1
 
 
 # ============================================================

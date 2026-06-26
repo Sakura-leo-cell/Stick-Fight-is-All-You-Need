@@ -122,16 +122,13 @@ func _physics_process(delta: float) -> void:
 # 内部方法
 # ============================================================
 
-## 检测是否有实体从下方接触（简单粗暴版：检查接触点的 y 坐标）
+## 检测是否着地：有接触 + 接触点在本体下方
 func _check_grounded() -> bool:
 	for i in get_contact_count():
-		var col: Object = get_contact_collider_object(i)
-		if col is PhysicsBody2D:
-			# 接触点在本体的下半部分 → 视为地面
-			var lp: Vector2 = get_contact_local_position(i)
-			if lp.y > 5.0:   # 5px 以下视为"脚底侧"
-				return true
-	return false
+		var lp: Vector2 = get_contact_local_position(i)
+		if lp.y > 5.0:
+			return true
+	return get_contact_count() > 0
 
 
 ## 限制水平速度不超过 [member max_speed]
