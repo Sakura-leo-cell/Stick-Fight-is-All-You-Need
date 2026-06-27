@@ -1,32 +1,26 @@
 [gd_scene format=3 uid="uid://sifccaf7ddoa"]
 
-[ext_resource type="Script" uid="uid://dwfly52w6n8ec" path="res://player.gd" id="1_script"]
-[ext_resource type="Script" path="res://camera.gd" id="2_camera"]
-[ext_resource type="Script" path="res://world.gd" id="3_world"]
-[ext_resource type="Script" path="res://stick_figure.gd" id="4_stick"]
+[ext_resource type="Script" path="res://camera.gd" id="1_camera"]
+[ext_resource type="Script" path="res://world.gd" id="2_world"]
+[ext_resource type="Script" path="res://jelly_body.gd" id="3_jelly_body"]
+[ext_resource type="Script" path="res://jelly_physics.gd" id="4_jelly_physics"]
+[ext_resource type="Script" path="res://jelly_renderer.gd" id="5_jelly_renderer"]
 
 [sub_resource type="RectangleShape2D" id="Rect_ground"]
 size = Vector2(800, 100)
-
-[sub_resource type="CapsuleShape2D" id="Capsule_body"]
-radius = 3.0
-height = 52.0
-
-[sub_resource type="CircleShape2D" id="Circle_hitbox"]
-radius = 14.0
 
 ; ============================================================
 ; 世界根节点
 ; ============================================================
 
-[node name="world" type="Node2D" unique_id=1465698208]
-script = ExtResource("3_world")
+[node name="world" type="Node2D"]
+script = ExtResource("2_world")
 
 ; ============================================================
 ; 地面 —— 蓝色平台
 ; ============================================================
 
-[node name="ground" type="StaticBody2D" parent="."]
+[node name="ground" type="StaticBody2D" parent="." groups=["ground"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ground"]
 shape = SubResource("Rect_ground")
@@ -43,16 +37,16 @@ color = Color(0.16862746, 0.39607844, 1, 1)
 ; ============================================================
 
 [node name="Camera2D" type="Camera2D" parent="."]
-script = ExtResource("2_camera")
+script = ExtResource("1_camera")
 current = true
 
 ; ============================================================
-; Player 1 —— WASD 移动，鼠标瞄准 + 左键攻击
+; Player 1 —— WASD 移动，鼠标瞄准 + 左键蓄力弹射
 ; ============================================================
 
-[node name="Player1" type="CharacterBody2D" parent="."]
+[node name="Player1" type="Node2D" parent="." groups=["player"]]
 position = Vector2(-200, -200)
-script = ExtResource("1_script")
+script = ExtResource("3_jelly_body")
 input_left = "p1_left"
 input_right = "p1_right"
 input_jump = "p1_jump"
@@ -60,36 +54,20 @@ input_attack = "p1_attack"
 use_mouse_aim = true
 player_id = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1"]
-position = Vector2(0, 0)
-shape = SubResource("Capsule_body")
+[node name="JellyPhysics" type="Node" parent="Player1"]
+script = ExtResource("4_jelly_physics")
 
-[node name="StickFigure" type="Node2D" parent="Player1"]
-script = ExtResource("4_stick")
-
-[node name="ArmPivot" type="Marker2D" parent="Player1"]
-position = Vector2(0, -20)
-
-[node name="Hitbox" type="Area2D" parent="Player1/ArmPivot"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1/ArmPivot/Hitbox"]
-shape = SubResource("Circle_hitbox")
-
-[node name="HealthBar" type="ProgressBar" parent="Player1"]
-offset_left = -28.0
-offset_top = -40.0
-offset_right = 28.0
-offset_bottom = -32.0
-value = 100.0
-show_percentage = false
+[node name="JellyRenderer" type="Node2D" parent="Player1"]
+script = ExtResource("5_jelly_renderer")
+player_id = 1
 
 ; ============================================================
-; Player 2 —— 方向键移动，自动瞄准（朝最近的敌人出拳）
+; Player 2 —— 方向键移动，自动瞄准，句号键蓄力弹射
 ; ============================================================
 
-[node name="Player2" type="CharacterBody2D" parent="."]
+[node name="Player2" type="Node2D" parent="." groups=["player"]]
 position = Vector2(200, -200)
-script = ExtResource("1_script")
+script = ExtResource("3_jelly_body")
 input_left = "p2_left"
 input_right = "p2_right"
 input_jump = "p2_jump"
@@ -97,25 +75,9 @@ input_attack = "p2_attack"
 use_mouse_aim = false
 player_id = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2"]
-position = Vector2(0, 0)
-shape = SubResource("Capsule_body")
+[node name="JellyPhysics" type="Node" parent="Player2"]
+script = ExtResource("4_jelly_physics")
 
-[node name="StickFigure" type="Node2D" parent="Player2"]
-script = ExtResource("4_stick")
-
-[node name="ArmPivot" type="Marker2D" parent="Player2"]
-position = Vector2(0, -20)
-
-[node name="Hitbox" type="Area2D" parent="Player2/ArmPivot"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2/ArmPivot/Hitbox"]
-shape = SubResource("Circle_hitbox")
-
-[node name="HealthBar" type="ProgressBar" parent="Player2"]
-offset_left = -28.0
-offset_top = -40.0
-offset_right = 28.0
-offset_bottom = -32.0
-value = 100.0
-show_percentage = false
+[node name="JellyRenderer" type="Node2D" parent="Player2"]
+script = ExtResource("5_jelly_renderer")
+player_id = 2
