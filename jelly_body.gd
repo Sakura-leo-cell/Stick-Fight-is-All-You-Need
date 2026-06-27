@@ -564,6 +564,12 @@ func _resolve_jelly_collision(other: JellyBody, contacts: Array) -> void:
 		var damage := int(impact_speed / JellyConstants.DAMAGE_SPEED_RATIO)
 		damage = clampi(damage, 1, 50)
 
+		# 屏幕震动（伤害越大震动越强）
+		var shake_amount := impact_speed * 0.1
+		var camera := get_viewport().get_camera_2d()
+		if camera and camera.has_method("add_shake"):
+			camera.add_shake(shake_amount)
+
 		# 速度更快的造成伤害
 		var my_speed := physics_engine.center_of_mass_velocity.length()
 		var other_speed := other.physics_engine.center_of_mass_velocity.length()

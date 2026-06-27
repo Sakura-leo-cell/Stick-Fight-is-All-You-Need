@@ -7,34 +7,34 @@ extends Node
 # ============================================================
 const BASE_COLS: int = 5
 const BASE_ROWS: int = 7
-const CELL_SIZE: float = 8.0
-const PARTICLE_RADIUS: float = 2.5
+const CELL_SIZE: float = 10.0       # 粒子间距 (增大使变形更可见)
+const PARTICLE_RADIUS: float = 3.0  # 碰撞半径
 
 # ============================================================
 # 弹簧刚度
 # ============================================================
-const K_STRUCTURAL: float = 400.0
-const K_SHEAR: float = 80.0
-const K_BEND: float = 30.0
+const K_STRUCTURAL: float = 300.0   # 结构弹簧 (略软 = 更Q弹)
+const K_SHEAR: float = 60.0         # 剪切弹簧
+const K_BEND: float = 20.0          # 弯曲弹簧
 
 # 弹簧阻尼
-const D_STRUCTURAL: float = 8.0
-const D_SHEAR: float = 4.0
-const D_BEND: float = 2.0
+const D_STRUCTURAL: float = 6.0
+const D_SHEAR: float = 3.0
+const D_BEND: float = 1.5
 
 # ============================================================
 # 求解器
 # ============================================================
-const SOLVER_ITERATIONS: int = 8
-const VELOCITY_DAMPING: float = 0.999
+const SOLVER_ITERATIONS: int = 10   # 更多迭代 = 更稳定、更有弹性
+const VELOCITY_DAMPING: float = 0.998  # 略多阻尼 = 更快稳定
 const PARTICLE_MASS: float = 1.0
 
 # ============================================================
 # 物理
 # ============================================================
-const GRAVITY: float = 1470.0  # 1.5x Godot 默认 980
-const PRESSURE_STIFFNESS: float = 200.0
-const TARGET_VOLUME_FACTOR: float = 1.0  # 目标体积 = 初始面积 × 此系数
+const GRAVITY: float = 1200.0       # 重力 (比默认稍快)
+const PRESSURE_STIFFNESS: float = 300.0  # 压力强度 (更高 = 更Q弹)
+const TARGET_VOLUME_FACTOR: float = 1.0  # 目标体积系数
 
 # ============================================================
 # 蓄力弹射（冲量单位 = px/帧，60fps 下 1 px/帧 = 60 px/s）
